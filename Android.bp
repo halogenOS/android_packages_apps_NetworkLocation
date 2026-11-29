@@ -1,0 +1,93 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["networklocation-license"],
+}
+
+license {
+    name: "networklocation-license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-GPL-3.0-only"],
+    license_text: ["LICENSE"],
+}
+
+license {
+    name: "networklocation-microg-api-license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["aidl/LICENSE"],
+}
+
+java_library {
+    name: "networklocation-microg-api",
+    licenses: ["networklocation-microg-api-license"],
+    srcs: ["aidl/**/*.aidl"],
+    aidl: {
+        local_include_dirs: ["aidl"],
+    },
+    sdk_version: "current",
+}
+
+android_app {
+    name: "NetworkLocation",
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    platform_apis: true,
+    kotlincflags: ["-Werror"],
+    kotlin_plugins: ["kotlin-serialize-compiler-plugin"],
+
+    static_libs: [
+        "SettingsLibCollapsingToolbarBaseActivity",
+        "SettingsLibFooterPreference",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.preference_preference",
+        "kotlinx_coroutines_android",
+        "kotlinx_serialization_json",
+        "networklocation-microg-api",
+    ],
+
+    required: [
+        "NetworkLocationFrameworkOverlay",
+        "etc_default-permissions_custom.networklocation.xml",
+        "etc_permissions_custom.networklocation.xml",
+        "etc_sysconfig_custom.networklocation.xml",
+    ],
+}
+
+runtime_resource_overlay {
+    name: "NetworkLocationFrameworkOverlay",
+    manifest: "overlay/AndroidManifest.xml",
+    resource_dirs: ["overlay/res"],
+    certificate: "platform",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "etc_default-permissions_custom.networklocation.xml",
+    src: "etc/default-permissions/custom.networklocation.xml",
+    sub_dir: "default-permissions",
+    filename_from_src: true,
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "etc_permissions_custom.networklocation.xml",
+    src: "etc/permissions/custom.networklocation.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "etc_sysconfig_custom.networklocation.xml",
+    src: "etc/sysconfig/custom.networklocation.xml",
+    sub_dir: "sysconfig",
+    filename_from_src: true,
+    system_ext_specific: true,
+}

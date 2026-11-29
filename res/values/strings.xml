@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The halogenOS Project
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="app_name">Network Location</string>
+    <string name="network_location_title">Network location</string>
+    <string name="network_location_summary_off">Off</string>
+    <string name="backend_reads">It can read %1$s when on</string>
+    <string name="backend_data_wifi">nearby Wi‑Fi networks</string>
+    <string name="backend_data_mobile_network">mobile network cells</string>
+    <string name="backend_data_gps">GPS positions</string>
+    <string name="backends_footer">The system grants location permissions to a backend you switch on, without a dialog. That backend may send nearby Wi‑Fi networks and mobile network cells it reads to servers it uses. The system does not send this data anywhere.</string>
+    <string name="backends_none_installed">You have not installed a backend app yet. Install one, and it appears on this page.</string>
+    <string name="backend_switch_refused">A device policy or system setting blocks a location permission this backend requests. Check that policy or setting.</string>
+    <string name="backend_unavailable">The system cannot start this backend right now. Try updating or reinstalling the backend app.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The halogenOS Project
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<permissions>
+    <privapp-permissions package="custom.networklocation">
+        <permission name="android.permission.OBSERVE_GRANT_REVOKE_PERMISSIONS" />
+    </privapp-permissions>
+</permissions>
